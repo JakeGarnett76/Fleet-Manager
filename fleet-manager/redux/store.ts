@@ -1,15 +1,16 @@
 import { combineReducers, configureStore } from "@reduxjs/toolkit";
-import carsReducer from "./features/cars/carsSlice";
+import { carsApi } from "./features/cars/carsApi";
 
 // Built once at module scope: combineReducers calls Math.random() while it
 // validates reducers, which Next.js prerendering rejects inside render.
 const rootReducer = combineReducers({
-  cars: carsReducer,
+  [carsApi.reducerPath]: carsApi.reducer,
 });
 
 export const makeStore = () =>
   configureStore({
     reducer: rootReducer,
+    middleware: (getDefaultMiddleware) => getDefaultMiddleware().concat(carsApi.middleware),
   });
 
 export type AppStore = ReturnType<typeof makeStore>;
